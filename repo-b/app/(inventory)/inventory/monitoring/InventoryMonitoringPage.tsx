@@ -3,6 +3,8 @@ import { useState, useMemo, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 
+const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "https://backend-production-dcaab.up.railway.app/api";
+
 // Where the Inventory Adjustment page lives in your app
 const ADJUSTMENT_ROUTE = "/inventory/adjustment";
 
@@ -227,7 +229,7 @@ export default function InventoryMonitoringPage() {
     setLoading(true);
     try {
       const [products, expiring, expired] = await Promise.all([
-        fetch("https://backend-production-dcaab.up.railway.app/api/products").then(r => r.json()),
+        fetch(`${BACKEND_URL}/your-path`).then(r => r.json()),
         api.getExpiringBatches(30).catch((e: unknown) => {
           console.error("expiring batches fetch failed:", e);
           return [] as StockBatch[];

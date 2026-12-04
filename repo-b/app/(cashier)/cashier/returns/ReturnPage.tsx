@@ -84,7 +84,7 @@ type ReturnRequest = {
 };
 
 // ── API ───────────────────────────────────────────────────────────────────────
-const API_URL = "https://backend-production-dcaab.up.railway.app/api";
+const API_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "https://backend-production-dcaab.up.railway.app/api";
 
 const getToken = () => {
   if (typeof window !== "undefined") {

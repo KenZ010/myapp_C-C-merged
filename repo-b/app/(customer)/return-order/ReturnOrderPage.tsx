@@ -5,7 +5,7 @@ import { useSocket } from "@/app/providers";
 
 // ─── API (return endpoints) ───────────────────────────────────────────────────
 // Same base URL the cashier return page uses. Swap for your api helper if you prefer.
-const API_URL = "https://backend-production-dcaab.up.railway.app/api";
+const API_URL = process.env.NEXT_PUBLIC_BACKEND_URL || "https://backend-production-dcaab.up.railway.app/api";
 
 const getToken = () => {
   if (typeof window !== "undefined") {
